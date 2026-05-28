@@ -12,7 +12,6 @@ public class CalculatorController {
 
     private final CalculatorService calculatorService;
 
-    // injection par constructeur (remplace @RequiredArgsConstructor)
     public CalculatorController(CalculatorService calculatorService) {
         this.calculatorService = calculatorService;
     }

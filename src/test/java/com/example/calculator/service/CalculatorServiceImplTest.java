@@ -22,9 +22,7 @@ class CalculatorServiceImplTest {
         service = new CalculatorServiceImpl();
     }
 
-    // ====================================================================
-    //  ADDITION
-    // ====================================================================
+
     @Nested
     @DisplayName("Addition (a + b)")
     class AdditionTests {
@@ -97,9 +95,7 @@ class CalculatorServiceImplTest {
         }
     }
 
-    // ====================================================================
-    //  SOUSTRACTION
-    // ====================================================================
+
     @Nested
     @DisplayName("Soustraction (a - b)")
     class SubtractionTests {
@@ -171,9 +167,7 @@ class CalculatorServiceImplTest {
         }
     }
 
-    // ====================================================================
     //  MULTIPLICATION
-    // ====================================================================
     @Nested
     @DisplayName("Multiplication (a * b)")
     class MultiplicationTests {

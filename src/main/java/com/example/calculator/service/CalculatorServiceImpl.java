@@ -7,9 +7,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class CalculatorServiceImpl implements CalculatorService {
 
-    // -------------------------------------------------------
     // ADDITION : a + b
-    // -------------------------------------------------------
     @Override
     public CalculationResponse add(double a, double b) {
 
@@ -24,9 +22,7 @@ public class CalculatorServiceImpl implements CalculatorService {
         return response;
     }
 
-    // -------------------------------------------------------
     // SOUSTRACTION : a - b
-    // -------------------------------------------------------
     @Override
     public CalculationResponse subtract(double a, double b) {
 
@@ -58,13 +54,10 @@ public class CalculatorServiceImpl implements CalculatorService {
         return response;
     }
 
-    // -------------------------------------------------------
     // DIVISION : a / b
-    // -------------------------------------------------------
     @Override
     public CalculationResponse divide(double a, double b) {
 
-        // On ne peut pas diviser par zéro → on lance une erreur
         if (b == 0) {
             throw new DivisionByZeroException();
         }

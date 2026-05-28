@@ -7,29 +7,76 @@ import org.springframework.stereotype.Service;
 @Service
 public class CalculatorServiceImpl implements CalculatorService {
 
+    // -------------------------------------------------------
+    // ADDITION : a + b
+    // -------------------------------------------------------
     @Override
     public CalculationResponse add(double a, double b) {
-        return build(a, b, "ADD", a + b);
+
+        double result = a + b;
+
+        CalculationResponse response = new CalculationResponse();
+        response.setA(a);
+        response.setB(b);
+        response.setOperation("ADD");
+        response.setResult(result);
+
+        return response;
     }
 
+    // -------------------------------------------------------
+    // SOUSTRACTION : a - b
+    // -------------------------------------------------------
     @Override
     public CalculationResponse subtract(double a, double b) {
-        return build(a, b, "SUBTRACT", a - b);
+
+        double result = a - b;
+
+        CalculationResponse response = new CalculationResponse();
+        response.setA(a);
+        response.setB(b);
+        response.setOperation("SUBTRACT");
+        response.setResult(result);
+
+        return response;
     }
 
+    // -------------------------------------------------------
+    // MULTIPLICATION : a * b
+    // -------------------------------------------------------
     @Override
     public CalculationResponse multiply(double a, double b) {
-        return build(a, b, "MULTIPLY", a * b);
+
+        double result = a * b;
+
+        CalculationResponse response = new CalculationResponse();
+        response.setA(a);
+        response.setB(b);
+        response.setOperation("MULTIPLY");
+        response.setResult(result);
+
+        return response;
     }
 
+    // -------------------------------------------------------
+    // DIVISION : a / b
+    // -------------------------------------------------------
     @Override
     public CalculationResponse divide(double a, double b) {
-        if (b == 0) throw new DivisionByZeroException();
-        return build(a, b, "DIVIDE", a / b);
-    }
 
-    private CalculationResponse build(double a, double b, String op, double result) {
-        return CalculationResponse.builder()
-                .a(a).b(b).operation(op).result(result).build();
+        // On ne peut pas diviser par zéro → on lance une erreur
+        if (b == 0) {
+            throw new DivisionByZeroException();
+        }
+
+        double result = a / b;
+
+        CalculationResponse response = new CalculationResponse();
+        response.setA(a);
+        response.setB(b);
+        response.setOperation("DIVIDE");
+        response.setResult(result);
+
+        return response;
     }
 }

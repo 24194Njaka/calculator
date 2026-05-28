@@ -16,7 +16,7 @@ public class CalculationResponse {
         this.result = result;
     }
 
-    // ── Builder interne ───────────────────────────────────────────────
+
     public static Builder builder() { return new Builder(); }
 
     public static class Builder {
@@ -33,7 +33,6 @@ public class CalculationResponse {
         }
     }
 
-    // ── Getters / Setters ─────────────────────────────────────────────
     public double getA()          { return a; }
     public void   setA(double a)  { this.a = a; }
 
